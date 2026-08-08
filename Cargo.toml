@@ -9,12 +9,12 @@ repository = "https://github.com/zavora-ai/mcp-environment"
 homepage = "https://enterprise.adk-rust.com"
 keywords = ["mcp", "environment", "deployment", "runtime", "enterprise"]
 categories = ["development-tools"]
-rust-version = "1.85"
+rust-version = "1.88"
 readme = "README.md"
 
 [dependencies]
 adk-mcp-sdk = "0.1.0"
-rmcp = { version = "1.7", features = ["server", "transport-io", "transport-streamable-http-server", "macros"] }
+rmcp = { version = "3.1.2", features = ["server", "transport-io", "transport-streamable-http-server", "macros"] }
 tokio = { version = "1.43", features = ["full"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
