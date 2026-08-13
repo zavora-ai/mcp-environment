@@ -76,7 +76,7 @@ pub struct DetectConfigDriftInput { pub environment_id: String }
 #[derive(Debug, Deserialize, Serialize, schemars::JsonSchema)]
 pub struct GetWorkerPoolStatusInput { pub environment_id: String }
 
-#[tool_router(server_handler)]
+#[tool_router]
 impl EnvironmentServer {
     #[tool(description = "Show dev, staging, production, EU production, tenant envs")]
     async fn list_environments(&self, Parameters(i): Parameters<ListEnvironmentsInput>) -> String {
@@ -292,4 +292,11 @@ impl HealthCheck for EnvironmentServer {
             latency_ms: Some(1),
         }
     }
+}
+
+adk_mcp_sdk::mcp_2026_server! {
+    server: EnvironmentServer,
+    task_tools: ["sync_environment_config", "promote_build", "rollback_deploy", "get_deploy_history"],
+    approval_tools: [],
+    cache_ttl_ms: 60_000,
 }

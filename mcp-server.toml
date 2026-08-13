@@ -1,9 +1,9 @@
 server_id = "mcp_environment"
-display_name = "Environment Manager"
-version = "1.2.0"
+display_name = "Environment"
+version = "1.3.0"
 domain = "platform"
-sdk_version = "0.1.0"
-risk_level = "high"
+sdk_version = "0.2.0"
+risk_level = "critical"
 writes_allowed = "gated"
 transports = ["stdio"]
 credentials = []
@@ -18,63 +18,63 @@ requires_approval = false
 credential_bindings = []
 
 [[tools]]
-name = "inspect_environment"
+name = "get_environment"
 description = "Inspect selected environment configuration"
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
-name = "sync_environment"
+name = "sync_environment_config"
 description = "Sync secrets, policies, providers, memory, MCP bindings (plan/apply)"
-risk_class = "external_write"
-requires_approval = true
+risk_class = "read_only"
+requires_approval = false
 credential_bindings = []
 
 [[tools]]
-name = "run_checks"
+name = "validate_environment"
 description = "Run provider, memory, protocol, payment, and policy checks"
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
-name = "scale_workers"
+name = "scale_worker_pool"
 description = "Scale model, graph, browser, code, realtime, payment workers"
-risk_class = "internal_write"
-requires_approval = true
-credential_bindings = []
-
-[[tools]]
-name = "promote_release"
-description = "Promote immutable release bundle to target environment"
-risk_class = "external_write"
-requires_approval = true
-credential_bindings = []
-
-[[tools]]
-name = "rollback_release"
-description = "Roll back to previous release bundle"
-risk_class = "external_write"
-requires_approval = true
-credential_bindings = []
-
-[[tools]]
-name = "audit_trail"
-description = "Inspect release events and promotion evidence"
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
-name = "detect_drift"
+name = "promote_build"
+description = "Promote immutable release bundle to target environment"
+risk_class = "production_deployment"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "rollback_deploy"
+description = "Roll back to previous release bundle"
+risk_class = "production_deployment"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_deploy_history"
+description = "Inspect release events and promotion evidence"
+risk_class = "production_deployment"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "detect_config_drift"
 description = "Detect configuration drift from expected state"
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
-name = "worker_status"
+name = "get_worker_pool_status"
 description = "Get detailed worker pool status for an environment"
 risk_class = "read_only"
 requires_approval = false
